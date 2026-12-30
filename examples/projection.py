@@ -46,6 +46,28 @@ def presence_flags(*, omission, unknown, null):
     }
 
 
+def key_witness(columns):
+    """Show what happens to one concrete pair. Other pairs can behave differently."""
+    rows = [dict(tenant=tenant, local="7", version="1") for tenant in ("north", "south")]
+    projected = [[row[field] for field in columns] for row in rows]
+    return dict(source=rows, projected=projected, collide=projected[0] == projected[1])
+
+
+def decode(codes, states):
+    """Try to recover each named state, retaining every ambiguous or missing code."""
+    missing = []
+    inverse = {}
+    for state in states:
+        code = codes[state]
+        if code is None:
+            missing.append(state)
+        else:
+            inverse.setdefault(code, []).append(state)
+    ambiguous = {code: names for code, names in inverse.items() if len(names) > 1}
+    return dict(states=list(states), missing=missing, ambiguous=ambiguous,
+                recoverable=not missing and not ambiguous)
+
+
 def demonstrate():
     key = fixture("preserve-key")
     presence = fixture("preserve-presence")
@@ -54,11 +76,15 @@ def demonstrate():
         for columns in (("local",), ("local", "tenant"), COLUMNS):
             inputs = dict(id=record, **key_flags(columns))
             examples.append(dict(columns=list(columns), operation="preserve-key", inputs=inputs,
+                                 pair=key_witness(columns),
                                  result=key.run("preserve-key", **inputs)))
-        for marker in (None, "absent", "empty"):
-            codes = dict(omission="absent", unknown="unspecified", null=marker)
+        for other, marker in (("absent", "empty"), ("unspecified", None),
+                              ("unspecified", "absent"), ("unspecified", "empty")):
+            codes = dict(omission="absent", unknown=other, null=marker)
             inputs = dict(id=record, **presence_flags(**codes))
             examples.append(dict(codes=codes, operation="preserve-presence", inputs=inputs,
+                                 known_states=decode(codes, ("omission", "unknown")),
+                                 if_null_allowed=decode(codes, ("omission", "unknown", "null")),
                                  result=presence.run("preserve-presence", **inputs)))
     return dict(synthetic=True, published=False, examples=examples)
 
@@ -66,4 +92,4 @@ def demonstrate():
 if __name__ == "__main__":
     if len(sys.argv) != 1:
         raise SystemExit("This example takes no arguments")
-    sys.stdout.buffer.write(encode(demonstrate()) + b"\n")
+    sys.stdout.buffer.write(encode(demonstrate()))

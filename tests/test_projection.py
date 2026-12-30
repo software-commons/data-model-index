@@ -119,11 +119,35 @@ class ProjectionExampleTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 projection.presence_flags(omission="A", unknown="B", null=bad)
 
+    def test_witnesses(self):
+        examples = projection.demonstrate()["examples"]
+        for example in examples:
+            if "pair" in example:
+                pair = example["pair"]
+                left, right = pair["source"]
+                self.assertNotEqual(left["tenant"], right["tenant"])
+                self.assertEqual(left["local"], right["local"])
+                self.assertEqual(pair["projected"], [
+                    [row[name] for name in example["columns"]] for row in pair["source"]
+                ])
+                self.assertEqual(pair["collide"], "tenant" not in example["columns"])
+        lost, missing, shared, separate = examples[3:7]
+        self.assertIs(lost["result"]["value"], False)
+        self.assertEqual(lost["known_states"]["ambiguous"], {"absent": ["omission", "unknown"]})
+        self.assertEqual(missing["if_null_allowed"]["missing"], ["null"])
+        self.assertTrue(shared["known_states"]["recoverable"])
+        self.assertFalse(shared["if_null_allowed"]["recoverable"])
+        self.assertEqual(shared["if_null_allowed"]["ambiguous"], {"absent": ["omission", "null"]})
+        self.assertTrue(separate["if_null_allowed"]["recoverable"])
+        self.assertIsNone(examples[-2]["result"]["value"])
+        self.assertIs(examples[-1]["result"]["value"], True)
+        self.assertEqual(examples[-1]["result"]["status"], "conflicting")
+
     def test_replay_and_reader_pins(self):
         examples = projection.demonstrate()
         self.assertTrue(examples["synthetic"])
         self.assertFalse(examples["published"])
-        self.assertEqual(len(examples["examples"]), 12)
+        self.assertEqual(len(examples["examples"]), 14)
         for row in examples["examples"]:
             answer = projection.fixture(row["operation"]).run(row["operation"], **row["inputs"])
             self.assertEqual(answer, row["result"])
