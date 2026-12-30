@@ -1,0 +1,58 @@
+[
+  {
+    "operation": "preserve-key",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "tenant": true,
+      "local": true,
+      "version": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-key",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "tenant": false,
+      "local": true,
+      "version": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-key",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "tenant": true,
+      "local": true,
+      "version": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-key",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "tenant": true,
+      "local": true,
+      "version": false
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

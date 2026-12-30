@@ -1,0 +1,168 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "data-model-index-fixture-preserve-key",
+  "edition": "0.1.0",
+  "source": "a23efe5924e18c2162fdcd78c1fd64229a76933d650bff16ee46040cd949edb7",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "A projection retains uniqueness under this composite key only if every required component survives. No alternate key or functional dependency is assumed.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "data-model-index/preserve-key",
+    "edition": "0.1.0",
+    "fields": {
+      "tenantRequired": "boolean",
+      "localRequired": "boolean",
+      "versionRequired": "boolean"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "preserve-key": {
+        "kind": "rule",
+        "explanation": "A projection retains uniqueness under this composite key only if every required component survives. No alternate key or functional dependency is assumed.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "tenant": "boolean",
+          "local": "boolean",
+          "version": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "field": "tenantRequired"
+                    }
+                  ]
+                },
+                {
+                  "input": "tenant"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "field": "localRequired"
+                    }
+                  ]
+                },
+                {
+                  "input": "local"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "field": "versionRequired"
+                    }
+                  ]
+                },
+                {
+                  "input": "version"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/preserve-key/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/preserve-key/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/preserve-key/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "tenantRequired": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "localRequired": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "versionRequired": {
+          "value": false,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "tenantRequired": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "localRequired": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "versionRequired": {
+          "value": false,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

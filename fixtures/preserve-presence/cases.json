@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "preserve-presence",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "omission": true,
+      "unknown": true,
+      "null": false,
+      "distinct": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-presence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "omission": true,
+      "unknown": true,
+      "null": false,
+      "distinct": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-presence",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "omission": true,
+      "unknown": true,
+      "null": true,
+      "distinct": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-presence",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "omission": true,
+      "unknown": true,
+      "null": false,
+      "distinct": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
