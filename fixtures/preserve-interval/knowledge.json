@@ -1,0 +1,166 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "data-model-index-fixture-preserve-interval",
+  "edition": "0.1.0",
+  "source": "11171c12d6906dc72dacfc1ed889cc2f44f5dcb6333f97010d0644334683b8b6",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Both mapped day numbers must fit the target calendar and the end must be on or after the start. A one-day interval is valid.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "data-model-index/preserve-interval",
+    "edition": "0.1.0",
+    "fields": {
+      "firstDay": "integer",
+      "lastDay": "integer",
+      "calendar": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "preserve-interval": {
+        "kind": "rule",
+        "explanation": "Both mapped day numbers must fit the target calendar and the end must be on or after the start. A one-day interval is valid.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "calendar": "string",
+          "start": "integer",
+          "end": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "calendar"
+                },
+                {
+                  "input": "calendar"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "firstDay"
+                },
+                {
+                  "input": "start"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "start"
+                },
+                {
+                  "input": "end"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "end"
+                },
+                {
+                  "field": "lastDay"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/preserve-interval/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/preserve-interval/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/preserve-interval/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "firstDay": {
+          "value": 1,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "lastDay": {
+          "value": 365,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "calendar": {
+          "value": "service-year",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "firstDay": {
+          "value": 1,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "lastDay": {
+          "value": 365,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "calendar": {
+          "value": "service-year",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

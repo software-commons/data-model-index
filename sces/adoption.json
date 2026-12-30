@@ -72,6 +72,43 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "detect-name-reuse": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity",
+        "record",
+        "field-id",
+        "old-name",
+        "next-schema"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "preserve-interval": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity",
+        "first-day",
+        "last-day",
+        "calendar"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

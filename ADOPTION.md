@@ -20,6 +20,8 @@ Construct two tenants with equal local identifiers. Reverse the mapping, disting
 - [preserve-key](fixtures/preserve-key/knowledge.json) — A projection retains uniqueness under this composite key only if every required component survives. No alternate key or functional dependency is assumed. The conflict case disputes `versionRequired`.
 - [accept-addresses](fixtures/accept-addresses/knowledge.json) — Check the inclusive count of linked addresses. A missing relation is distinct from a supplied empty relation. The conflict case disputes `maximum`.
 - [preserve-presence](fixtures/preserve-presence/knowledge.json) — The target must represent each source state independently and distinguish explicit unknown from omission when both are legal. The conflict case disputes `sourceNull`.
+- [detect-name-reuse](fixtures/detect-name-reuse/knowledge.json) — Flag a rename when the same field ID survives in the next schema and a different field in the same record takes its old name. The conflict case disputes `fieldId`.
+- [preserve-interval](fixtures/preserve-interval/knowledge.json) — Both mapped day numbers must fit the target calendar and the end must be on or after the start. A one-day interval is valid. The conflict case disputes `lastDay`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

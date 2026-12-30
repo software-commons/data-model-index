@@ -2,7 +2,7 @@
 
 Identify the meaning and constraints of information that must survive a change in representation.
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for preserve-key, accept-addresses, preserve-presence. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for preserve-key, accept-addresses, preserve-presence, detect-name-reuse, preserve-interval. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Intended coverage
 

@@ -1,0 +1,238 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "data-model-index-fixture-detect-name-reuse",
+  "edition": "0.1.0",
+  "source": "eff886053b7bcc1b3e579b8b1b21d8a26c28f378b8a201063eac475f54e49829",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Flag a rename when the same field ID survives in the next schema and a different field in the same record takes its old name.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "data-model-index/detect-name-reuse",
+    "edition": "0.1.0",
+    "fields": {
+      "record": "string",
+      "fieldId": "string",
+      "oldName": "string",
+      "nextSchema": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "detect-name-reuse": {
+        "kind": "rule",
+        "explanation": "Flag a rename when the same field ID survives in the next schema and a different field in the same record takes its old name.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "record": "string",
+          "schema": "string",
+          "retainedId": "string",
+          "newName": "string",
+          "otherId": "string",
+          "otherName": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "record"
+                },
+                {
+                  "input": "record"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "nextSchema"
+                },
+                {
+                  "input": "schema"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "fieldId"
+                },
+                {
+                  "input": "retainedId"
+                }
+              ]
+            },
+            {
+              "not": [
+                {
+                  "eq": [
+                    {
+                      "input": "newName"
+                    },
+                    {
+                      "field": "oldName"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "not": [
+                {
+                  "eq": [
+                    {
+                      "input": "newName"
+                    },
+                    {
+                      "const": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "not": [
+                {
+                  "eq": [
+                    {
+                      "input": "otherId"
+                    },
+                    {
+                      "const": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "not": [
+                {
+                  "eq": [
+                    {
+                      "input": "otherId"
+                    },
+                    {
+                      "field": "fieldId"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "otherName"
+                },
+                {
+                  "field": "oldName"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/detect-name-reuse/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/detect-name-reuse/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/detect-name-reuse/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "record": {
+          "value": "invoice",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "fieldId": {
+          "value": "f7",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "oldName": {
+          "value": "amount",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "nextSchema": {
+          "value": "v2",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "record": {
+          "value": "invoice",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "fieldId": {
+          "value": "f7",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "oldName": {
+          "value": "amount",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "nextSchema": {
+          "value": "v2",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

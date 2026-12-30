@@ -1,0 +1,128 @@
+[
+  {
+    "operation": "preserve-interval",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "calendar": "service-year",
+      "start": 20,
+      "end": 24
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "calendar": "service-year",
+      "start": 20,
+      "end": 19
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-interval",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "calendar": "service-year",
+      "start": 20,
+      "end": 20
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-interval",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "calendar": "service-year",
+      "start": 20,
+      "end": 24
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "preserve-interval",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "calendar": "service-year",
+      "start": 1,
+      "end": 365
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-interval",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "calendar": "service-year",
+      "start": 365,
+      "end": 365
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "calendar": "service-year",
+      "start": 0,
+      "end": 24
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "calendar": "service-year",
+      "start": 20,
+      "end": 366
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "calendar": "fiscal",
+      "start": 20,
+      "end": 24
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]
