@@ -22,6 +22,7 @@ Construct two tenants with equal local identifiers. Reverse the mapping, disting
 - [preserve-presence](fixtures/preserve-presence/knowledge.json) — The target must represent each source state independently and distinguish explicit unknown from omission when both are legal. The conflict case disputes `sourceNull`.
 - [detect-name-reuse](fixtures/detect-name-reuse/knowledge.json) — Flag a rename when the same field ID survives in the next schema and a different field in the same record takes its old name. The conflict case disputes `fieldId`.
 - [preserve-interval](fixtures/preserve-interval/knowledge.json) — Both mapped day numbers must fit the target calendar and the end must be on or after the start. A one-day interval is valid. The conflict case disputes `lastDay`.
+- [preserve-address-links](fixtures/preserve-address-links/knowledge.json) — This order has exactly two different address identifiers, ship and bill. Compare both linked collections with the declared pair. Order may change. A missing collection, duplicate, substitution or extra identifier fails even if the supplied count is two. The conflict case disputes `size`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

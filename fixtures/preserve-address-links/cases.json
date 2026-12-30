@@ -1,0 +1,335 @@
+[
+  {
+    "operation": "preserve-address-links",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship",
+        "ship"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "bill",
+        "ship"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": []
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "bill",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship",
+        "bill",
+        "ship"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship",
+        "office"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "Ship",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": false,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 1,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 3,
+      "sourceChildren": [
+        "ship",
+        "bill"
+      ],
+      "targetChildren": [
+        "ship",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "ship",
+        "ship"
+      ],
+      "targetChildren": [
+        "ship",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "bill",
+        "ship"
+      ],
+      "targetChildren": [
+        "ship",
+        "bill"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "preserve-address-links",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "present": true,
+      "count": 2,
+      "sourceChildren": [
+        "bill",
+        "ship"
+      ],
+      "targetChildren": [
+        "bill",
+        "ship"
+      ]
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]
