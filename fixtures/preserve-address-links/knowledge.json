@@ -1,0 +1,200 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "data-model-index-fixture-preserve-address-links",
+  "edition": "0.1.0",
+  "source": "127e3f0e73179acc01692af16271a9eed1322aaa45c21f5884c4084af67407e8",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "This order has exactly two different address identifiers, ship and bill. Compare both linked collections with the declared pair. Order may change. A missing collection, duplicate, substitution or extra identifier fails even if the supplied count is two.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "data-model-index/preserve-address-links",
+    "edition": "0.1.0",
+    "fields": {
+      "expected": "strings",
+      "reversedOrder": "strings",
+      "size": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "preserve-address-links": {
+        "kind": "rule",
+        "explanation": "This order has exactly two different address identifiers, ship and bill. Compare both linked collections with the declared pair. Order may change. A missing collection, duplicate, substitution or extra identifier fails even if the supplied count is two.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "present": "boolean",
+          "count": "integer",
+          "sourceChildren": "strings",
+          "targetChildren": "strings"
+        },
+        "expression": {
+          "all": [
+            {
+              "input": "present"
+            },
+            {
+              "eq": [
+                {
+                  "input": "count"
+                },
+                {
+                  "field": "size"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "eq": [
+                    {
+                      "input": "sourceChildren"
+                    },
+                    {
+                      "field": "expected"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "input": "sourceChildren"
+                    },
+                    {
+                      "field": "reversedOrder"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "eq": [
+                    {
+                      "input": "targetChildren"
+                    },
+                    {
+                      "field": "expected"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "input": "targetChildren"
+                    },
+                    {
+                      "field": "reversedOrder"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/preserve-address-links/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/preserve-address-links/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/preserve-address-links/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "expected": {
+          "value": [
+            "ship",
+            "bill"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "reversedOrder": {
+          "value": [
+            "bill",
+            "ship"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "size": {
+          "value": 2,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "expected": {
+          "value": [
+            "ship",
+            "bill"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "reversedOrder": {
+          "value": [
+            "bill",
+            "ship"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "size": {
+          "value": 2,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

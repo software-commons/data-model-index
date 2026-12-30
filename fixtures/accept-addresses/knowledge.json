@@ -1,0 +1,169 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "data-model-index-fixture-accept-addresses",
+  "edition": "0.1.0",
+  "source": "aaf39f3baee4ce42b57b022283d275e85aa8ee313567b328f3a65623eadc6aa1",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check the inclusive count of linked addresses. A missing relation is distinct from a supplied empty relation.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "data-model-index/accept-addresses",
+    "edition": "0.1.0",
+    "fields": {
+      "minimum": "integer",
+      "maximum": "integer",
+      "mayOmit": "boolean"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "accept-addresses": {
+        "kind": "rule",
+        "explanation": "Check the inclusive count of linked addresses. A missing relation is distinct from a supplied empty relation.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "count": "integer",
+          "present": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "lte": [
+                {
+                  "field": "minimum"
+                },
+                {
+                  "input": "count"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "count"
+                },
+                {
+                  "field": "maximum"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "input": "present"
+                },
+                {
+                  "all": [
+                    {
+                      "field": "mayOmit"
+                    },
+                    {
+                      "eq": [
+                        {
+                          "input": "count"
+                        },
+                        {
+                          "const": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/accept-addresses/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/accept-addresses/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/accept-addresses/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "minimum": {
+          "value": 0,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximum": {
+          "value": 2,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "mayOmit": {
+          "value": false,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "minimum": {
+          "value": 0,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximum": {
+          "value": 2,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "mayOmit": {
+          "value": false,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "operation": "detect-name-reuse",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "net",
+      "otherId": "f9",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f9",
+      "newName": "net",
+      "otherId": "f9",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "Amount",
+      "otherId": "f9",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "net",
+      "otherId": "f9",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "net",
+      "otherId": "f7",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "net",
+      "otherId": "f9",
+      "otherName": "total"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "amount",
+      "otherId": "f9",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "record": "payment",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "net",
+      "otherId": "f9",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v1",
+      "retainedId": "f7",
+      "newName": "net",
+      "otherId": "f9",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "net",
+      "otherId": "",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "",
+      "otherId": "f9",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "detect-name-reuse",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "record": "invoice",
+      "schema": "v2",
+      "retainedId": "f7",
+      "newName": "gross",
+      "otherId": "f10",
+      "otherName": "amount"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]

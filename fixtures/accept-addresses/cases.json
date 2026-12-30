@@ -1,0 +1,54 @@
+[
+  {
+    "operation": "accept-addresses",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "count": 1,
+      "present": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-addresses",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "count": 1,
+      "present": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-addresses",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "count": 0,
+      "present": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-addresses",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "count": 1,
+      "present": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

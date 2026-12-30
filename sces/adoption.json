@@ -1,0 +1,132 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/data-model-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "preserve-key": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity",
+        "tenant-required",
+        "local-required",
+        "version-required"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "accept-addresses": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity",
+        "minimum",
+        "maximum",
+        "may-omit"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "preserve-presence": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity",
+        "source-omission",
+        "source-unknown",
+        "source-null"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "detect-name-reuse": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity",
+        "record",
+        "field-id",
+        "old-name",
+        "next-schema"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "preserve-interval": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity",
+        "first-day",
+        "last-day",
+        "calendar"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "preserve-address-links": {
+      "scope_dimensions": [
+        "model",
+        "revision",
+        "entity",
+        "expected",
+        "reversed-order",
+        "size"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    }
+  }
+}

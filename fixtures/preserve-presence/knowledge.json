@@ -1,0 +1,190 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "data-model-index-fixture-preserve-presence",
+  "edition": "0.1.0",
+  "source": "8ccf28e3a4f4c0ee708e4776975cda0d2e91fd2692397b308548a6af125c56d2",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "The target must represent each source state independently and distinguish explicit unknown from omission when both are legal.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "data-model-index/preserve-presence",
+    "edition": "0.1.0",
+    "fields": {
+      "sourceOmission": "boolean",
+      "sourceUnknown": "boolean",
+      "sourceNull": "boolean"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "preserve-presence": {
+        "kind": "rule",
+        "explanation": "The target must represent each source state independently and distinguish explicit unknown from omission when both are legal.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "omission": "boolean",
+          "unknown": "boolean",
+          "null": "boolean",
+          "distinct": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "field": "sourceOmission"
+                    }
+                  ]
+                },
+                {
+                  "input": "omission"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "field": "sourceUnknown"
+                    }
+                  ]
+                },
+                {
+                  "input": "unknown"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "field": "sourceNull"
+                    }
+                  ]
+                },
+                {
+                  "input": "null"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "not": [
+                    {
+                      "field": "sourceUnknown"
+                    }
+                  ]
+                },
+                {
+                  "not": [
+                    {
+                      "field": "sourceOmission"
+                    }
+                  ]
+                },
+                {
+                  "input": "distinct"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/preserve-presence/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/preserve-presence/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/preserve-presence/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "sourceOmission": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "sourceUnknown": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "sourceNull": {
+          "value": false,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "sourceOmission": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "sourceUnknown": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "sourceNull": {
+          "value": false,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

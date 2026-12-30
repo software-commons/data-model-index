@@ -2,7 +2,9 @@
 
 Identify the meaning and constraints of information that must survive a change in representation.
 
-**Planned.** This charter describes intended work. It provides no dataset, implementation, qualification or release.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for preserve-key, accept-addresses, preserve-presence, detect-name-reuse, preserve-interval, preserve-address-links. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+
+The count operation checks cardinality. For a concrete child identity check, use the separate two-address example. See [the new cases](fixtures/preserve-address-links/cases.json).
 
 ## Intended coverage
 
