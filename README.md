@@ -6,6 +6,16 @@ The [adopted review process](ADOPTION.md) includes executable, synthetic example
 
 The count operation checks cardinality. For a concrete child identity check, use the separate two-address example. See [the new cases](fixtures/preserve-address-links/cases.json).
 
+## Try a projection
+
+With the [pinned Commons Engine 1.1.1](ADOPTION.md) installed or on `PYTHONPATH`, run `python -B examples/projection.py` from this checkout. The [example](examples/projection.py) returns twelve synthetic requests, the original choices and the complete answers. It takes no arguments. The results include the evidence, status and any gaps.
+
+* **Key columns** — Compare two tenants with the same local identifier. Keeping only `local` loses the distinction. Keeping `local` and `tenant` in either order preserves it. This example copies values exactly. Renaming, replacing a value with a constant and assuming a different key are outside this test.
+* **Missing values** — A nonempty string is an exact symbolic code. Python `None` means the target has no code for that state. The `omission` and `unknown` flags report availability. The `distinct` flag requires both codes and compares them. Set the `null` flag only for a separate null code that differs from both other codes.
+* **Disputed null** — In the supported example only omission and explicit unknown are legal. The second record disputes whether null is legal too. When the two known states have distinct codes, sharing the omission code with null leaves that second answer undecided. Giving null its own code resolves the Boolean result while the conflict status and gap remain. Always inspect both.
+
+These conventions apply to these two 0.1.0 fixtures. They make no assumption about how a file format treats a blank or how a real system compares values.
+
 ## Intended coverage
 
 Entities, attributes, keys, cardinalities, relationships, invariants, null semantics and model revisions.
