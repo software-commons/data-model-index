@@ -18,6 +18,18 @@ Compare `known_states` with `if_null_allowed` for each set of codes. These two d
 
 These conventions apply to these two 0.1.0 fixtures. They make no assumption about how a file format treats a blank or how a real system compares values.
 
+## Review the station research
+
+The [study brief](research/gbfs-station-identity-brief.md) and [findings](research/gbfs-station-identity-findings.md) cover four proposed identity records across two GBFS editions. The study distinguishes uniqueness among stations from a requirement to represent a station in another collection. It supplies no literal join algorithm. The records remain outside any release selection. See the [independent assessment](research/gbfs-identity-independent-review.md) for counterexamples and a distinction between edition dates and later edits.
+
+For an offline citation check, use two authorized local copies of `gbfs.md`, one from [v2.3](https://raw.githubusercontent.com/MobilityData/gbfs/4f0cc7024ff5ba71d3c3e861c3ff23a281ef71f8/gbfs.md) and one from [v3.0](https://raw.githubusercontent.com/MobilityData/gbfs/457cb71121348ad6c07384b7743ea7df994a4ebb/gbfs.md). Preserve the original bytes, including line endings. Keep the files outside the index checkout. From the trusted checkout, substitute both paths in edition order.
+
+```sh
+python -I -B tools/check_station_citations.py ../v2.3/gbfs.md ../v3.0/gbfs.md
+```
+
+The command checks both document hashes and five line and byte ranges per claim. It counts repeated passages separately for each citation. Expect 20 matches in total. A changed input, misplaced line boundary or changed excerpt digest stops the check. No source text is included or downloaded. A match establishes byte agreement only. Reviewers must still assess source authority, scope, meaning and contrary evidence.
+
 ## Intended coverage
 
 Entities, attributes, keys, cardinalities, relationships, invariants, null semantics and model revisions.
