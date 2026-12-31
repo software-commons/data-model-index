@@ -18,6 +18,13 @@ Compare `known_states` with `if_null_allowed` for each set of codes. These two d
 
 These conventions apply to these two 0.1.0 fixtures. They make no assumption about how a file format treats a blank or how a real system compares values.
 
+## Can a round trip hide a field swap?
+
+Run `python -B -m examples.invoice` with the same reader. The
+[invoice comparison](examples/invoice.md) shows where each value lands after a
+rename. Test both directions and inspect disputed or missing field IDs
+separately from a successful return trip.
+
 ## Review the station research
 
 The [study brief](research/gbfs-station-identity-brief.md) and [findings](research/gbfs-station-identity-findings.md) cover four proposed identity records across two GBFS editions. The study distinguishes uniqueness among stations from a requirement to represent a station in another collection. It supplies no literal join algorithm. The records remain outside any release selection. See the [independent assessment](research/gbfs-identity-independent-review.md) for counterexamples and a distinction between edition dates and later edits.
