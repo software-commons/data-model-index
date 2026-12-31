@@ -1,0 +1,14 @@
+{
+  "id": "a8804b8b31dc41f6b28be24aabc8f89b",
+  "study": "DM-GTFS-VISIT-01",
+  "status": "provisional",
+  "scope": {
+    "entity": "stops.row",
+    "model": "GTFS-Schedule",
+    "revision": "GTFS+68a4380eff479acf29f8feaa48eb002706f1868c"
+  },
+  "claims": {
+    "gtfs-68a4380eff-stop-key": "1c200345a537a4edd6cc0c426ddc6ce528af37746ee33f7ed1030085a601870a",
+    "gtfs-68a4380eff-stop-namespace": "259086f1574e8092bde19adb3f713e1c7b458a672241857e12bb3d936727e131"
+  }
+}

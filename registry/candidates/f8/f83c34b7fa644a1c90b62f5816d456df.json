@@ -1,0 +1,13 @@
+{
+  "id": "f83c34b7fa644a1c90b62f5816d456df",
+  "study": "DM-GTFS-VISIT-01",
+  "status": "provisional",
+  "scope": {
+    "entity": "stops.row",
+    "model": "GTFS-Schedule",
+    "revision": "GTFS+b7763053cd00f581e402e2742995107d9820bac6"
+  },
+  "claims": {
+    "gtfs-b7763053cd-stop-key": "d6f86c4d78596576cbcf54927dd0229e0e10931dd400d60c69acc16927bc2e29"
+  }
+}
