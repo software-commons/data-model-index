@@ -25,6 +25,14 @@ Run `python -B -m examples.invoice` with the same reader. The
 rename. Test both directions and inspect disputed or missing field IDs
 separately from a successful return trip.
 
+## Can equal counts hide a change of owner?
+
+Run `python -B -m examples.addresses` with the same reader. The
+[address comparison](examples/addresses.md) follows two orders with the same
+local number into a flat table. Each keeps one ship and one bill link, yet
+the two billing values cross tenants. Compare both directions and try a
+duplicate link, an omitted relation or an unknown value.
+
 ## Review the station research
 
 The [study brief](research/gbfs-station-identity-brief.md) and [findings](research/gbfs-station-identity-findings.md) cover four proposed identity records across two GBFS editions. The study distinguishes uniqueness among stations from a requirement to represent a station in another collection. It supplies no literal join algorithm. The records remain outside any release selection. See the [independent assessment](research/gbfs-identity-independent-review.md) for counterexamples and a distinction between edition dates and later edits.
