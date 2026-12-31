@@ -98,9 +98,12 @@ def compare(model, *, evidence="premise"):
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("model", nargs="?", type=Path, help="local invoice v2 declaration")
-    cli.add_argument("--evidence", choices=["premise", "conflict", "withdrawn"], default="premise")
+    cli.add_argument("--evidence", choices=["premise", "conflict", "withdrawn"], action="append")
     cli.add_argument("--full", action="store_true", help="retain complete Engine answers")
     args = cli.parse_args()
+    if args.evidence and len(args.evidence) > 1:
+        cli.error("Supply --evidence at most once")
+    evidence = args.evidence[0] if args.evidence else "premise"
     model = dict(record="invoice", schema="v2", fields={"f7": "tax", "f8": "amount"})
     try:
         if args.model is not None:
@@ -111,7 +114,7 @@ def main():
             if len(raw) > 65536:
                 raise ValueError("Model exceeds 64 KiB")
             model = parse(raw)
-        report = compare(model, evidence=args.evidence)
+        report = compare(model, evidence=evidence)
     except (OSError, ValueError) as exc:
         cli.error(str(exc))
     if not args.full:
