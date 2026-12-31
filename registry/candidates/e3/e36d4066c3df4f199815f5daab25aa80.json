@@ -1,0 +1,17 @@
+{
+  "id": "e36d4066c3df4f199815f5daab25aa80",
+  "study": "DM-GTFS-VISIT-01",
+  "status": "provisional",
+  "scope": {
+    "entity": "stop_times.row",
+    "model": "GTFS-Schedule",
+    "revision": "GTFS+b7763053cd00f581e402e2742995107d9820bac6"
+  },
+  "claims": {
+    "gtfs-b7763053cd-repeat-stop": "2540e1efc04ce7f08ce04f39de08459ce3504b709333819a5f81da445d5a345c",
+    "gtfs-b7763053cd-stop-required": "e3015faa97b1f5de3b722f3f2f7d9a9b9a78c76d078cc144609988cceb0c137e",
+    "gtfs-b7763053cd-stop-target": "de0e9069eb6d00b9a73c22cbb12ecda0495a0ddbe8ce78699409cf047b8d1890",
+    "gtfs-b7763053cd-trip-target": "94344cc6be3010d6bb966633aec177e4b79c54f9d91a8344696f627b90b8483d",
+    "gtfs-b7763053cd-visit-key": "e8caecc691cbe8d789fbc2f24556b0bbefc8a9a4720f86b31c1337181311c8ad"
+  }
+}

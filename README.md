@@ -45,6 +45,23 @@ python -I -B tools/check_station_citations.py ../v2.3/gbfs.md ../v3.0/gbfs.md
 
 The command checks both document hashes and five line and byte ranges per claim. It counts repeated passages separately for each citation. Expect 20 matches in total. A changed input, misplaced line boundary or changed excerpt digest stops the check. No source text is included or downloaded. A match establishes byte agreement only. Reviewers must still assess source authority, scope, meaning and contrary evidence.
 
+## Can one trip visit the same stop twice?
+
+Suppose a trip visits A, B and A again. Replacing each visit's sequence
+with its stop ID collapses two visits. Even with every visit key intact,
+two trips can exchange destinations while the stop counts stay equal.
+The [study](research/gtfs-visit-findings.md) and
+[independent review](research/gtfs-visit-independent-review.md) compare
+two GTFS Schedule snapshots. The [six leads](registry/coverage/current.json)
+remain provisional. The author’s findings predate the separate review.
+
+Run `python -B -m unittest discover -s tests -p test_visit_study.py` from
+this checkout. The [offline checks](tests/test_visit_study.py) compare
+the retained citation links, replay the swap and exercise all eight
+combinations of three location fields. Passing the stop field check
+alone can still leave two alternatives active. These checks use
+retained research examples and cannot validate a feed.
+
 ## Intended coverage
 
 Entities, attributes, keys, cardinalities, relationships, invariants, null semantics and model revisions.

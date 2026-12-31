@@ -1,0 +1,13 @@
+{
+  "id": "f074f46037a841cabe7ff4193c04d09e",
+  "study": "DM-GTFS-VISIT-01",
+  "status": "provisional",
+  "scope": {
+    "entity": "trips.row",
+    "model": "GTFS-Schedule",
+    "revision": "GTFS+b7763053cd00f581e402e2742995107d9820bac6"
+  },
+  "claims": {
+    "gtfs-b7763053cd-trip-key": "39507ab5a996ad1e7d09c0b0b1bcd99fc2177f12e33ea350da1651aedb43e4ff"
+  }
+}

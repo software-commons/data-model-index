@@ -1,0 +1,47 @@
+{
+  "study": "DM-GTFS-VISIT-01",
+  "base": "adcef83692a7fd7ba8afb8fd6d205dbfac668b4e",
+  "predecessor": null,
+  "cutoff": "2026-12-31T13:41:36Z",
+  "brief": "research/gtfs-visit-brief.md",
+  "findings": "research/gtfs-visit-findings.md",
+  "assessment": "research/gtfs-visit-independent-review.md",
+  "population": "Trip, stop and visit rows in each of two GTFS Schedule snapshots. This frame excludes the separate GBFS station study.",
+  "method": "Select the last default branch commit returned at each cutoff. Inspect the English reference and screen change history and issue leads. Compare by entity and exact commit. One origin supplies both snapshots.",
+  "leads": [
+    "a8804b8b31dc41f6b28be24aabc8f89b",
+    "babe648a7d33446e90773b3190d6f760",
+    "e36d4066c3df4f199815f5daab25aa80",
+    "eb84b70086b5441592dd0468548cce85",
+    "f074f46037a841cabe7ff4193c04d09e",
+    "f83c34b7fa644a1c90b62f5816d456df"
+  ],
+  "investigation": {
+    "planned": 6,
+    "examined": 6,
+    "registered": 6
+  },
+  "depth": {
+    "questions_per_snapshot": 7,
+    "snapshots": 2,
+    "question_snapshot_pairs": 14,
+    "claim_revisions": 16,
+    "independent_readings": 16
+  },
+  "reconciliation": "The later stop presence question has separate required and forbidden cases. A further claim covers identifier sharing. Retain the earlier and later candidates separately.",
+  "candidate_status": {
+    "provisional": 6
+  },
+  "evidence_dispositions": 0,
+  "admitted": 0,
+  "selected": 0,
+  "unresolved": [
+    "Source reuse and verification of original inspection events",
+    "Intervening revisions, model equivalence and migration rules"
+  ],
+  "access": "Both pinned English references were accessible. Mutable searches cannot rule out missing corrections.",
+  "outside": [
+    "Realtime, operational feeds and physical parsing",
+    "Domain-wide discovery and evidence admission"
+  ]
+}

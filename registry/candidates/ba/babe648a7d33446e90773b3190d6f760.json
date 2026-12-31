@@ -1,0 +1,18 @@
+{
+  "id": "babe648a7d33446e90773b3190d6f760",
+  "study": "DM-GTFS-VISIT-01",
+  "status": "provisional",
+  "scope": {
+    "entity": "stop_times.row",
+    "model": "GTFS-Schedule",
+    "revision": "GTFS+68a4380eff479acf29f8feaa48eb002706f1868c"
+  },
+  "claims": {
+    "gtfs-68a4380eff-repeat-stop": "8f7bb05ce24d7f25a572be306bde7e84d9c38c270991fc98b3b093cfa92e366e",
+    "gtfs-68a4380eff-stop-forbidden": "afc4f92dce38234b47f18d3cd6885e675b699fe3a974646ed8cf2e339e4eb663",
+    "gtfs-68a4380eff-stop-required": "4b74415c9dd575984a9193f29d26b2f4df92da4b9d558794deed891ebc7d63d9",
+    "gtfs-68a4380eff-stop-target": "10446b85237d53e5a30938ba679f6d72d95c80f2a1406d93479e5fb1f27a088f",
+    "gtfs-68a4380eff-trip-target": "ff2ba9b959bf74c9973bf8d425319b0e508b0046dc4dba7064d9d02d0fe48919",
+    "gtfs-68a4380eff-visit-key": "38615254f4dbb17efa8d8850052da76e81a6e82f864f6af1707599af2e37ab43"
+  }
+}
