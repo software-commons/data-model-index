@@ -71,6 +71,10 @@ A missing f7 or lack of a second field also leaves a gap. Check
 These scenarios leave the hypothetical token transfers unchanged.
 No reverse fixture conclusion follows from a forward check.
 
+Supply `--evidence` at most once. Omitting it selects `premise`.
+Repeating it, even with the same value, stops the command before it
+reads a model or fixture. A later flag cannot undo a withdrawal.
+
 The default report includes requests, values, status and gaps.
 Use `--full` for identities, explanations, evidence and traces. Python
 callers can use `examples.invoice.compare(model, evidence="premise")`

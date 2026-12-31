@@ -117,6 +117,21 @@ class InvoiceTests(unittest.TestCase):
                 side_effect=AssertionError), self.assertRaises(ValueError):
             invoice.compare(good)
 
+    def test_repeated_evidence_stops_before_input(self):
+        for first in ("premise", "conflict", "withdrawn"):
+            for last in ("premise", "conflict", "withdrawn"):
+                with self.subTest(first=first, last=last):
+                    args = ["invoice", "--evidence", first, "model.json", "--full", "--evidence=" + last]
+                    with (patch.object(sys, "argv", args), patch.object(sys, "stderr") as errors,
+                          patch.object(Path, "is_file") as stat, patch.object(Path, "open") as opened,
+                          patch.object(invoice, "compare") as compare, self.assertRaises(SystemExit) as exc):
+                        invoice.main()
+                    self.assertEqual(exc.exception.code, 2)
+                    self.assertIn("Supply --evidence at most once", str(errors.write.call_args_list))
+                    stat.assert_not_called()
+                    opened.assert_not_called()
+                    compare.assert_not_called()
+
     def test_cli(self):
         cmd = [sys.executable, "-B", "-m", "examples.invoice"]
         compact = parse(subprocess.check_output(cmd, timeout=30))
